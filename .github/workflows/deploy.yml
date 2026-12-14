@@ -11,17 +11,19 @@ jobs:
   test:
     environment: testing
     runs-on: ubuntu-latest
-    container: 
-      image: node:16
+    # container: 
+    #   image: node:16
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb #change protocol to mongodb when using mongodb image
-      MONGODB_CLUSTER_ADDRESS: mongodb #
+      MONGODB_CLUSTER_ADDRESS: 127.0.0.1:27017 #must be supplied when job not running in container #mongodb use same as services name mongodb: seen below services: only works when job is run in container
       MONGODB_USERNAME: root
       MONGODB_PASSWORD: example
       PORT: 8080
     services: 
       mongodb: 
         image: mongo
+        ports:
+          - 27017:27017 #open these ports when job is not running in container
         env: 
            MONGO_INITDB_ROOT_USERNAME: root #sets db credentials that will be used by tests
            MONGO_INITDB_ROOT_PASSWORD: example
